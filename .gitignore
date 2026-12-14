@@ -1,0 +1,33 @@
+# .NET / Visual Studio / Rider
+[Bb]in/
+[Oo]bj/
+.vs/
+.idea/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+artifacts/
+TestResults/
+
+# Local profiles, logs and hardware captures
+*.curve
+*.log
+*.binlog
+*.dmp
+*.aml
+*.dsl
+*.bin
+*.zip
+*.exe
+*.dll
+*.pdb
+*.sys
+*.pfx
+*.snk
+.env
+.env.*
+Thumbs.db
+Desktop.ini

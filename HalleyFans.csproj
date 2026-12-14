@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net471</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <LangVersion>latest</LangVersion>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>HalleyFans.ico</ApplicationIcon>
+    <Product>Halley Fans</Product>
+    <Description>Fan control for HONOR MagicBook 16 HYM-WXX (BIOS and EC 2.12)</Description>
+    <PackageLicenseExpression>GPL-3.0-or-later</PackageLicenseExpression>
+    <PawnDir>$(BaseIntermediateOutputPath)pawnio/0.2.12/</PawnDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.ServiceProcess" />
+    <None Update="Руководство.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="HalleyFans.ico" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="$(PawnDir)LpcIO.bin" LogicalName="LpcIO.bin" />
+    <None Update="LICENSE;THIRD_PARTY_NOTICES.md;licenses/PawnIO.Modules-LGPL-2.1.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="PreparePawnIO" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">
+    <DownloadFile Condition="!Exists('$(PawnDir)LpcIO.bin') and !Exists('$(PawnDir)modules.zip')"
+                  SourceUrl="https://github.com/namazso/PawnIO.Modules/releases/download/0.2.12/release_0_2_12.zip"
+                  DestinationFolder="$(PawnDir)" DestinationFileName="modules.zip" />
+    <VerifyFileHash Condition="!Exists('$(PawnDir)LpcIO.bin')" File="$(PawnDir)modules.zip" Algorithm="SHA256"
+                    Hash="09698897ce19b92f1043a2e322cfcf0b1fe823e0b576971b178a65244fb0af9d" />
+    <Unzip Condition="!Exists('$(PawnDir)LpcIO.bin')" SourceFiles="$(PawnDir)modules.zip"
+           DestinationFolder="$(PawnDir)" Include="LpcIO.bin" />
+    <VerifyFileHash File="$(PawnDir)LpcIO.bin" Algorithm="SHA256"
+                    Hash="b3896a1cab0d808fca31fe2ebcae045d59dac690da87b17c858bb8da357eb45e" />
+  </Target>
+</Project>
